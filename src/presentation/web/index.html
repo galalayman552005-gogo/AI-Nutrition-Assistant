@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Nutrition Analysis Platform</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="hero">
+        <div>
+          <p class="eyebrow">AI Nutrition Analysis Platform</p>
+          <h1>Upload a meal, validate detections, and calculate nutrients instantly.</h1>
+          <p class="hero-copy">
+            Structured for production APIs today and mobile clients tomorrow.
+          </p>
+        </div>
+        <button id="analyze-demo-button" class="primary-button">Run Demo Analysis</button>
+      </section>
+
+      <section class="workspace-grid">
+        <div class="panel">
+          <h2>Image Input</h2>
+          <label class="upload-zone">
+            <input id="image-input" type="file" accept="image/*" />
+            <span>Select meal image</span>
+          </label>
+          <p id="upload-status" class="muted">No image selected</p>
+          <div id="image-preview" class="image-preview image-preview-empty">No meal preview yet</div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header">
+            <h2>Detected Foods</h2>
+            <button id="add-item-button" class="secondary-button">Add Food</button>
+          </div>
+          <input id="analysis-title-input" type="text" placeholder="Meal session title" />
+          <p id="session-status" class="muted">No meal session yet</p>
+          <div class="session-loader">
+            <input id="analysis-id-input" type="text" placeholder="Load meal analysis by ID" />
+            <button id="load-analysis-button" class="ghost-button" type="button">Load Session</button>
+          </div>
+          <div class="recent-sessions">
+            <div class="panel-header">
+              <h3>Recent Sessions</h3>
+            </div>
+            <div id="recent-analyses" class="recent-analyses"></div>
+          </div>
+          <div id="food-items" class="food-items"></div>
+          <button id="calculate-button" class="primary-button full-width">Calculate Nutrition</button>
+        </div>
+
+        <div class="panel">
+          <h2>Nutrition Dashboard</h2>
+          <p id="nutrition-status" class="muted">Nutrition summary not calculated yet</p>
+          <div class="metric-grid" id="macro-cards"></div>
+          <div class="micros">
+            <h3>Vitamins & Minerals</h3>
+            <div id="micro-list" class="micro-list"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <template id="food-item-template">
+      <div class="food-row">
+        <div class="food-name-field">
+          <input class="food-name-input" type="text" placeholder="Food name" autocomplete="off" />
+          <div class="food-search-results"></div>
+          <p class="food-binding-hint muted"></p>
+        </div>
+        <input class="food-grams-input" type="number" min="0" step="1" placeholder="Grams" />
+        <span class="confidence-badge"></span>
+        <button class="ghost-button remove-item-button" type="button">Remove</button>
+      </div>
+    </template>
+
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
